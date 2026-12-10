@@ -1,0 +1,13 @@
+# Fills the login form with EMAIL / PASSWORD and submits.
+appId: com.example.flightBooking
+---
+- tapOn:
+    id: "login_email_field"
+- inputText: ${EMAIL}
+- tapOn:
+    id: "login_password_field"
+- inputText: ${PASSWORD}
+# "Done" on the keyboard closes it, so it cannot cover the submit button.
+- pressKey: Enter
+- tapOn:
+    id: "login_submit_button"

@@ -14,6 +14,8 @@ import 'package:flight_booking/product/navigation/app_routes.dart';
 import 'package:flight_booking/product/service/flight_service.dart';
 import 'package:flight_booking/product/util/format/product_format.dart';
 import 'package:flight_booking/product/widget/flight/flight_card.dart';
+import 'package:flight_booking/product/util/keys/product_keys.dart';
+import 'package:flight_booking/product/widget/test_id/test_id.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,11 +56,14 @@ final class _FlightListPageState extends State<FlightListPage>
             BlocSelector<CartCubit, CartState, int>(
               bloc: cartCubit,
               selector: (state) => state.count,
-              builder: (context, count) => BadgeIconButton(
-                icon: Icons.shopping_cart_outlined,
-                count: count,
-                tooltip: LocaleKeys.flight_cart_tooltip.translate,
-                onPressed: () => const CartRoute().go(context),
+              builder: (context, count) => TestId(
+                ProductKeys.flightCartButton,
+                child: BadgeIconButton(
+                  icon: Icons.shopping_cart_outlined,
+                  count: count,
+                  tooltip: LocaleKeys.flight_cart_tooltip.translate,
+                  onPressed: () => const CartRoute().go(context),
+                ),
               ),
             ),
           ],

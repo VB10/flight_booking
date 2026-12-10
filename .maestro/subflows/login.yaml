@@ -1,0 +1,24 @@
+# Fresh start -> signed in on the flight list.
+appId: com.example.flightBooking
+---
+- runFlow: launch_to_login.yaml
+- runFlow:
+    file: submit_login.yaml
+    env:
+      EMAIL: user@test.com
+      PASSWORD: "123456"
+# iOS may cover the flight list with its "Save Password?" sheet. It is a system
+# sheet that shows up late and not on every run, hence the optional wait.
+- extendedWaitUntil:
+    visible: "Not Now|Şimdi Değil"
+    timeout: 8000
+    optional: true
+- runFlow:
+    when:
+      visible: "Not Now|Şimdi Değil"
+    commands:
+      - tapOn: "Not Now|Şimdi Değil"
+- extendedWaitUntil:
+    visible:
+      id: "flight_cart_button"
+    timeout: 20000

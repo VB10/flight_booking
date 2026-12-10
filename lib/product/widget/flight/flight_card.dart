@@ -3,6 +3,7 @@ import 'package:flight_booking/product/gen/locale_keys.g.dart';
 import 'package:flight_booking/product/localization/localization_extension.dart';
 import 'package:flight_booking/product/widget/flight/airline_mark.dart';
 import 'package:flight_booking/product/widget/flight/route_line.dart';
+import 'package:flight_booking/product/widget/test_id/test_id.dart';
 import 'package:flutter/material.dart';
 
 /// Kit `FlightCard` — full (Flights list) and compact (Cart, booking
@@ -25,6 +26,7 @@ final class FlightCard extends StatelessWidget {
     required VoidCallback this.onDetails,
     required VoidCallback this.onAddToCart,
     this.isAdding = false,
+    this.addToCartId,
     super.key,
   }) : compact = false,
        onRemove = null,
@@ -47,7 +49,8 @@ final class FlightCard extends StatelessWidget {
   }) : compact = true,
        onDetails = null,
        onAddToCart = null,
-       isAdding = false;
+       isAdding = false,
+       addToCartId = null;
 
   final String airline;
   final String date;
@@ -61,6 +64,9 @@ final class FlightCard extends StatelessWidget {
   final VoidCallback? onAddToCart;
   final VoidCallback? onRemove;
   final VoidCallback? onTap;
+
+  /// Test id of the "Add to Cart" button (see `ProductKeys`).
+  final String? addToCartId;
 
   /// "Add to Cart" shows its loading state.
   final bool isAdding;
@@ -122,11 +128,14 @@ final class FlightCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSizes.spacingXs),
               Expanded(
-                child: AppButton.primary(
-                  label: LocaleKeys.flight_add_to_cart.translate,
-                  onPressed: onAddToCart,
-                  isLoading: isAdding,
-                  expand: true,
+                child: TestId(
+                  addToCartId ?? 'flight_add_button',
+                  child: AppButton.primary(
+                    label: LocaleKeys.flight_add_to_cart.translate,
+                    onPressed: onAddToCart,
+                    isLoading: isAdding,
+                    expand: true,
+                  ),
                 ),
               ),
             ],

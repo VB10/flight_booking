@@ -1,0 +1,8 @@
+# Valid test account reaches the flight list.
+appId: com.example.flightBooking
+---
+- runFlow: subflows/login.yaml
+- assertVisible:
+    id: "flight_add_button_1"
+- assertNotVisible:
+    id: "login_submit_button"

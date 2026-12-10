@@ -1,0 +1,34 @@
+# Add a flight -> cart -> pay -> confirm -> success -> back to flights.
+appId: com.example.flightBooking
+---
+- runFlow: subflows/login.yaml
+- tapOn:
+    id: "flight_add_button_1"
+- tapOn:
+    id: "flight_cart_button"
+- extendedWaitUntil:
+    visible:
+      id: "cart_pay_button"
+    timeout: 10000
+# The "Ticket added" snackbar follows to the cart and sits on top of Pay: a tap
+# during that time "succeeds" but hits the snackbar.
+- extendedWaitUntil:
+    notVisible: "(Ticket added|Bilet eklendi).*"
+    timeout: 10000
+- tapOn:
+    id: "cart_pay_button"
+# AppDialog (ui_kit) has no test id: match its confirm button in EN and TR.
+- extendedWaitUntil:
+    visible: "Confirm|Onayla"
+    timeout: 10000
+- tapOn: "Confirm|Onayla"
+- extendedWaitUntil:
+    visible:
+      id: "cart_success_view"
+    timeout: 20000
+- tapOn:
+    id: "cart_back_to_flights_button"
+- extendedWaitUntil:
+    visible:
+      id: "flight_cart_button"
+    timeout: 10000

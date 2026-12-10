@@ -87,6 +87,7 @@ final class _FlightList extends StatelessWidget {
             $extra: flight.toJson(),
           ).go(context),
           onAddToCart: () => onAddToCart(flight),
+          addToCartId: ProductKeys.flightAddToCart(flight.id),
         );
       },
     );
