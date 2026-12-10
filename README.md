@@ -19,13 +19,17 @@ Repo, her bölümde kurulan mimariyi tekrar uygulayabilen yetenekleri kendi içi
 
 | | |
 |---|---|
-| **13 skill** (`.claude/skills/masterflutter-*`) | `/masterflutter-` yazıp listeye bak — cache, route, cubit, codegen, localization, asset, network, view refactor, ortam kurulumu, **design system kurulumu + tasarımdan ekran bağlama** (v13) |
+| **15 skill** (`.claude/skills/masterflutter-*`) | `/masterflutter-` yazıp listeye bak — cache, route, cubit, codegen, localization, asset, network, view refactor, ortam kurulumu, **design system kurulumu + tasarımdan ekran bağlama** (v13), widget testi + Maestro akışı (v15) |
 | **3 agent** (`.claude/agents/`) | `masterflutter-reviewer` — diff'i bu reponun kurallarına göre denetler · `masterflutter-refactor-scout` — bir sayfada ne kaldığını, hangi sırayla yapılacağını raporlar · `masterflutter-screen-binder` — Claude Design board'unu tek ekran olarak koda bağlar (Sonnet) |
 | **Plugin'ler** (`.claude/settings.json`) | `claude-mem`, `i-have-adhd` — repo ile birlikte gelir, `./scripts/setup.sh` kurar |
 
 ## 🛡️ Güvenli Checkout (v14)
 
 Ödeme retry'ı çift sipariş oluşturmaz: sepete bağlı `Idempotency-Key` ile sunucu ilk siparişi tekrar eder. Anlatım: [docs/video/v14_checkout_idempotency.md](docs/video/v14_checkout_idempotency.md) · Backend testi: `cd backend && dart test`.
+
+## 🧪 UI Testleri (v15)
+
+Widget testleri (`patrol_finders`) ve Maestro akışları aynı test id'lerini kullanır. Anlatım: [docs/video/v15_ui_testing.md](docs/video/v15_ui_testing.md) · Widget: `hottest test/feature` (ya da `flutter test test/feature`) · E2E: `./scripts/maestro_test.sh --build`.
 
 ## 🚀 Hızlı Başlangıç
 

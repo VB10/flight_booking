@@ -12,7 +12,7 @@
   - Öneri: enum + LocaleKeys; süre dakika olarak gelsin, ProductFormat formatlasın
 - [ ] #4 · 2026-11-06 · sonra · Güncelleme mesajını dile göre seç
   - Remote Config update_message_tr her dilde gösteriliyor (app_update_service_impl.dart)
-- [ ] #5 · 2026-11-06 · sonra · Checkout retry için idempotency anahtarı ekle
+- [x] #5 · 2026-11-06 · sonra · Checkout retry için idempotency anahtarı ekle ✓ 2026-12-11
   - Ağ hatasında sunucu siparişi işlemişse 'Tekrar dene' ikinci sipariş açar (backend her çağrıda yeni orderId)
 - [ ] #6 · 2026-11-06 · karar · TR çevirilerde hitabı tek tipe çek (sen/siz)
   - login + profile 'sen', flight + cart 'siz' kullanıyor; hangisi olacağına karar ver
