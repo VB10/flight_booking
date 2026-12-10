@@ -1,0 +1,16 @@
+# Fresh install state -> login screen.
+appId: com.example.flightBooking
+---
+- launchApp:
+    clearState: true
+# Splash may show the optional update dialog (Remote Config). A forced update
+# cannot be dismissed and fails the next step on purpose.
+- runFlow:
+    when:
+      visible: "Later|Daha Sonra"
+    commands:
+      - tapOn: "Later|Daha Sonra"
+- extendedWaitUntil:
+    visible:
+      id: "login_submit_button"
+    timeout: 30000

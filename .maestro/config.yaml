@@ -1,0 +1,3 @@
+# Only top-level files are test flows; subflows/ is reused via runFlow.
+flows:
+  - "*.yaml"
