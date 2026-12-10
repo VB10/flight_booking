@@ -67,6 +67,7 @@ dev_dependencies:
 
   # Asset & font codegen -> lib/product/gen/
   flutter_gen_runner: ^5.13.0+1
+  patrol_finders: ^3.7.1
 
 # dependency_overrides:
 #   flutter_lints: ^5.1.0

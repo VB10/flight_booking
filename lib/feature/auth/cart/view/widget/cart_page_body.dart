@@ -22,13 +22,16 @@ final class _CartPageBody extends StatelessWidget {
         CartCheckoutStatus.success => _CartBookingConfirmation(
           onBackToFlights: onBrowseFlights,
         ),
-        CartCheckoutStatus.error => ErrorState(
-          title: LocaleKeys.cart_connection_error.translate,
-          message: state.errorMessage.isEmpty
-              ? LocaleKeys.cart_error_message.translate
-              : state.errorMessage,
-          retryLabel: LocaleKeys.general_retry.translate,
-          onRetry: onRetry,
+        CartCheckoutStatus.error => TestId(
+          ProductKeys.cartError,
+          child: ErrorState(
+            title: LocaleKeys.cart_connection_error.translate,
+            message: state.errorMessage.isEmpty
+                ? LocaleKeys.cart_error_message.translate
+                : state.errorMessage,
+            retryLabel: LocaleKeys.general_retry.translate,
+            onRetry: onRetry,
+          ),
         ),
         CartCheckoutStatus.idle || CartCheckoutStatus.processing => Column(
           children: [
@@ -100,9 +103,12 @@ final class _CartSummary extends StatelessWidget {
       builder: (context, total) => SummaryBar(
         label: LocaleKeys.cart_total_label.translate,
         price: PriceTag.large(ProductFormat.price(total, locale: locale)),
-        action: AppButton.primary(
-          label: LocaleKeys.cart_pay_button.translate,
-          onPressed: onPay,
+        action: TestId(
+          ProductKeys.cartPay,
+          child: AppButton.primary(
+            label: LocaleKeys.cart_pay_button.translate,
+            onPressed: onPay,
+          ),
         ),
       ),
     );

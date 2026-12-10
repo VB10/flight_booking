@@ -29,11 +29,20 @@ final class _LoginPageBody extends StatelessWidget {
               const SizedBox(height: AppSizes.spacingM),
               const _LoginHeader(),
               const SizedBox(height: AppSizes.spacingM),
-              _LoginEmailField(controller: emailController),
+              TestId(
+                ProductKeys.loginEmail,
+                child: _LoginEmailField(controller: emailController),
+              ),
               const SizedBox(height: AppSizes.spacingM),
-              _LoginPasswordField(controller: passwordController),
+              TestId(
+                ProductKeys.loginPassword,
+                child: _LoginPasswordField(controller: passwordController),
+              ),
               const SizedBox(height: AppSizes.spacingM),
-              _LoginButton(onPressed: onLogin),
+              TestId(
+                ProductKeys.loginSubmit,
+                child: _LoginButton(onPressed: onLogin),
+              ),
               const SizedBox(height: AppSizes.spacingXs),
               _LoginTestAccountSection(onShow: onShowTestAccount),
             ],
@@ -226,15 +235,18 @@ class _LoginTestAccountSectionState extends State<_LoginTestAccountSection> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AppButton.text(
-              label: expanded
-                  ? LocaleKeys.login_hide_test_account.translate
-                  : LocaleKeys.login_show_test_account.translate,
-              onPressed: () {
-                expandedNotifier.value = !expanded;
-                if (!expanded) widget.onShow();
-              },
-              expand: true,
+            TestId(
+              ProductKeys.loginTestAccount,
+              child: AppButton.text(
+                label: expanded
+                    ? LocaleKeys.login_hide_test_account.translate
+                    : LocaleKeys.login_show_test_account.translate,
+                onPressed: () {
+                  expandedNotifier.value = !expanded;
+                  if (!expanded) widget.onShow();
+                },
+                expand: true,
+              ),
             ),
             if (expanded) ...[
               const SizedBox(height: AppSizes.spacingXs),
