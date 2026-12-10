@@ -16,10 +16,10 @@ class MasterflutterSkill < Formula
   # degisiklige karsi kanit olur (git kaynakli formula'da sha256'nin karsiligi).
   url "https://github.com/VB10/flight_booking.git",
       using:    :git,
-      tag:      "skills-v0.2.0",
-      revision: "8abbe0f8e5faaee0e5cb270f22f610609260f466"
+      tag:      "skills-v0.3.0",
+      revision: "9cc0348f23d00922b8804129d280f8032f9fa925"
   # Tag 'skills-v' prefix'li oldugu icin surum acikca belirtilir.
-  version "0.2.0"
+  version "0.3.0"
 
   head "https://github.com/VB10/flight_booking.git", branch: "main"
 
